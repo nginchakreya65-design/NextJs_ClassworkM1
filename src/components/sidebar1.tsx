@@ -93,9 +93,9 @@ const AppSidebar = ({
 };
 
 const dashboardItems = [
-  { href: "/Dashbord/user", label: "User", icon: Users },
-  { href: "/Dashbord/product", label: "Product", icon: Package },
-  { href: "/Dashbord/setting", label: "Setting", icon: Settings },
+  { href: "/Dashboard/user", label: "User", icon: Users },
+  { href: "/Dashboard/product", label: "Product", icon: Package },
+  { href: "/Dashboard/setting", label: "Setting", icon: Settings },
 ];
 
 const DashboardSidebar = ({ pathname }: { pathname: string }) => {

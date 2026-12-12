@@ -21,9 +21,11 @@ import { usePathname } from 'next/navigation';
 export default function DashboardLayout({
   children,
   className,
+  modal
 }: {
   children: React.ReactNode;
   className?: string;
+  modal: React.ReactNode;
 }) {
   const pathname = usePathname();
 

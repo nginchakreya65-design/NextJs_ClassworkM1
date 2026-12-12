@@ -14,10 +14,13 @@ export default function ProductCardList({
 
   return (
     <section className="container mx-auto grid grid-cols-1 gap-8 p-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {products.map(({ id, title, images, description, price }) => (
+      {products.map(({ id, title, images, description, price, category }) => (
         <Link
           key={id}
-          href={`/product/${id}`}
+          href={{
+            pathname: `/product/${id}`,
+            query: { category },
+          }}
           className="block transition-opacity hover:opacity-80"
         >
           <ProductCardComponent

@@ -1,8 +1,13 @@
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { ProductImagesProps } from "./product-detail";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import type { ProductImagesProps } from "./product-detail";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import Image from "next/image";
-
 
 export const ProductImages = ({ images }: ProductImagesProps) => {
   return (
@@ -21,13 +26,16 @@ export const ProductImages = ({ images }: ProductImagesProps) => {
             className="first:col-span-3 md:p-0"
             key={`product-detail-1-image-${index}`}
           >
-            <AspectRatio ratio={1} className="overflow-hidden rounded-lg">
+            <AspectRatio
+              ratio={1}
+              className="overflow-hidden rounded-xl bg-muted/40"
+            >
               <Image
                 src={img}
-                alt={"product-img"}
+                alt={`Product image ${index + 1}`}
                 width={500}
                 height={500}
-                className="block size-full object-cover object-center"
+                className="block size-full object-contain p-5"
               />
             </AspectRatio>
           </CarouselItem>

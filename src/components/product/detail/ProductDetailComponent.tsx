@@ -1,7 +1,6 @@
 "use client";
 
 import { CircleCheck } from "lucide-react";
-import { cn } from "cn";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,7 +13,6 @@ import { ProductInfo } from "./ProductInfo";
 import { use } from "react";
 import { PriceValue } from "../price";
 
-
 interface ProductDetailResponse {
   title: string;
   description: string;
@@ -23,61 +21,83 @@ interface ProductDetailResponse {
   discountPercentage: number;
   rating: number;
   images: string[];
-  reviews: []
+  reviews: [];
 }
 
 const ProductDetailComponent = ({
-  product
+  product,
 }: {
-  product: Promise<ProductDetailResponse>
+  product: Promise<ProductDetailResponse>;
 }) => {
-
   const singleProduct = use(product);
 
-  const { title, description, category, price, rating, images, reviews } = singleProduct;
+  const {
+    title,
+    description,
+    category,
+    price,
+    discountPercentage,
+    rating,
+    images,
+    reviews,
+  } = singleProduct;
+  const salePrice = price * (1 - discountPercentage / 100);
 
   return (
-    <section className={cn("py-32")}>
-      <div className="container">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <ProductImages src={images} images={images} />
+    <section className="py-8 sm:py-12">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="min-w-0">
+            <ProductImages images={images} src={[]} />
           </div>
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="flex-1">
-                  <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
-                    {title}
-                  </h1>
-                  <div className="mt-3 flex flex-wrap items-center gap-4">
-                    <Reviews
-                      rate={rating}
-                      totalReviewers={reviews.length}
-                    />
-                    <Badge variant="secondary">
-                      <CircleCheck />
-                      In Stock
-                    </Badge>
-                  </div>
+          <div className="min-w-0 space-y-7">
+            <div className="space-y-5">
+              <div className="space-y-3">
+                <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                  {title}
+                </h1>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <Reviews rate={rating} totalReviewers={reviews.length} />
+                  <Badge variant="secondary" className="gap-1.5">
+                    <CircleCheck />
+                    In Stock
+                  </Badge>
                 </div>
-                <PriceValue
-                  price={price}
-                  variant="regular"
-                  className="text-red-500 font-bold ml-2"
-                />
-                <PriceValue price={price} variant="sale" />
               </div>
 
-              <p className="text-muted-foreground">
+              <div className="flex flex-wrap items-baseline gap-x-3 border-y py-4">
+                {discountPercentage > 0 && (
+                  <>
+                    <PriceValue
+                      price={salePrice}
+                      variant="sale"
+                      className="text-2xl font-semibold text-red-600"
+                    />
+                    <PriceValue
+                      price={price}
+                      variant="regular"
+                      className="text-base text-muted-foreground line-through"
+                    />
+                  </>
+                )}
+                {discountPercentage <= 0 && (
+                  <PriceValue
+                    price={price}
+                    className="text-2xl font-semibold"
+                  />
+                )}
+              </div>
+
+              <p className="text-base leading-7 text-muted-foreground">
                 {description}
               </p>
               <p className="text-sm text-muted-foreground">
-                Category: {category}
+                Category:{" "}
+                <span className="font-medium text-foreground">{category}</span>
               </p>
             </div>
 
-            <Button size="lg" className="w-full">
+            <Button size="lg" className="h-12 w-full rounded-xl text-base">
               Buy Now
             </Button>
 

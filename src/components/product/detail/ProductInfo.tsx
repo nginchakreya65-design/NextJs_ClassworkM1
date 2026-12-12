@@ -7,8 +7,8 @@ export const ProductInfo = ({ info }: ProductInfoProps) => {
   if (!info) return;
 
   return (
-    <div>
-      <h2 className="mb-4 text-lg font-semibold">Product Details</h2>
+    <div className="border-t pt-6">
+      <h2 className="mb-2 text-lg font-semibold">Product Details</h2>
       <dl>
         {info.map((item, index) => (
            

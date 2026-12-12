@@ -70,6 +70,6 @@
 import { redirect } from "next/navigation";
 
 export default function HomePage() {
-  redirect("/Dashbord/user");
+  redirect("/Dashboard/user");
 }
 

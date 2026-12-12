@@ -16,7 +16,10 @@ const ProductCardComponent = ({
   title,
   description,
   price,
-}: ProductResponseType) => {
+}: Pick<
+  ProductResponseType,
+  "id" | "images" | "title" | "description" | "price"
+>) => {
   const PLACEHOLDER = "/assets/placeholder.png";
   const imageSrc =
     images && images.length > 0 && images[0] ? images[0] : PLACEHOLDER;
